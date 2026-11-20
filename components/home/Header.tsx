@@ -8,6 +8,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { ModeToggle } from "../shared/ModeToggle";
+import { brand } from "@/constants/brand";
 
 const menuItems = [
   { name: "Features", href: "#features" },
@@ -44,14 +45,14 @@ export const Header = () => {
             <div className="relative">
               <div className="absolute -inset-2 bg-primary/20 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
               <Image
-                src="/Pico-icon.png"
-                alt="Pico Logo"
+                src={brand.logo.icon}
+                alt={`${brand.name} Logo`}
                 width={36}
                 height={36}
                 className="relative"
               />
             </div>
-            <span className="font-bold text-lg">Pico</span>
+            <span className="font-bold text-lg">{brand.name}</span>
           </Link>
 
           {/* Desktop Menu */}

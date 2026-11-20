@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { X, DollarSign, Coffee, Sparkles as SparklesIcon } from "lucide-react";
+import { brand } from "@/constants/brand";
 
 export const SupportCard = ({ buttonAction }: { buttonAction: () => void }) => {
   return (
@@ -35,12 +36,11 @@ export const SupportCard = ({ buttonAction }: { buttonAction: () => void }) => {
 
         <div className="flex flex-col gap-1">
           <span className="text-muted text-[10px] font-bold uppercase tracking-wider">
-            Support Pico
+            Support {brand.name}
           </span>
-          <h3 className="pr-8 text-sm font-semibold">Help Us Grow 🌱</h3>
+          <h3 className="pr-8 text-sm font-semibold">{brand.support.heading}</h3>
           <p className="text-xs text-muted-foreground">
-            Pico is free, no ads, no subscriptions. Your support helps us
-            continue growing.
+            {brand.support.blurb}
           </p>
         </div>
       </CardHeader>
@@ -49,7 +49,7 @@ export const SupportCard = ({ buttonAction }: { buttonAction: () => void }) => {
         <Button
           size="lg"
           onClick={() =>
-            window.open("https://buymeacoffee.com/picons", "_blank")
+            window.open(brand.support.url, "_blank")
           }
           className="w-full gap-2"
         >

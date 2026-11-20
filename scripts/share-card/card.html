@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 1200×630 share card. Rendered to public/brand/share-card.jpg by scripts/share-card/render.sh. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&display=block" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: oklch(0.731 0.1587 138.6458);
+        --primary-deep: oklch(0.58 0.15 140);
+        --ink: #101210;
+        --squircle: 22.37%;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--ink); }
+      body { font-family: "Afacad", sans-serif; }
+      .card { position: relative; width: 1200px; height: 630px; color: #fff; overflow: hidden;
+        background:
+          radial-gradient(520px 520px at 900px 285px, oklch(0.731 0.1587 138.6458 / 0.28), transparent 70%),
+          linear-gradient(160deg, #161a16, var(--ink) 60%); }
+      .grid { position: absolute; inset: 0 0 64px 0; opacity: 0.5;
+        background-image: radial-gradient(rgb(255 255 255 / 0.09) 1.5px, transparent 1.5px);
+        background-size: 28px 28px;
+        -webkit-mask-image: radial-gradient(500px 420px at 900px 285px, #000, transparent 100%); }
+      .copy { position: absolute; left: 72px; top: 64px; width: 640px; }
+      .brand { display: flex; align-items: center; gap: 16px; }
+      .brand img { width: 60px; height: 60px; border-radius: var(--squircle); }
+      .brand span { font-weight: 700; font-size: 44px; letter-spacing: -0.01em; }
+      h1 { margin-top: 50px; font-weight: 700; font-size: 78px; line-height: 1; letter-spacing: -0.02em; }
+      h1 em { font-style: normal; color: var(--primary); }
+      .lead { margin-top: 30px; font-weight: 500; font-size: 29px; line-height: 1.35; color: #c3c9c0; max-width: 540px; }
+      .stage { position: absolute; left: 700px; top: 40px; width: 460px; height: 520px; }
+      .layer { position: absolute; width: 270px; height: 270px; border-radius: var(--squircle); border: 2px solid rgb(255 255 255 / 0.16); }
+      .l1 { left: 40px; top: 36px; background: rgb(255 255 255 / 0.05); transform: rotate(-9deg); }
+      .l2 { left: 74px; top: 62px; background: oklch(0.731 0.1587 138.6458 / 0.18); border-color: oklch(0.731 0.1587 138.6458 / 0.4); transform: rotate(-4deg); }
+      .ios { position: absolute; left: 104px; top: 90px; width: 270px; height: 270px; border-radius: var(--squircle);
+        box-shadow: 0 30px 60px rgb(0 0 0 / 0.55), 0 0 0 2px rgb(255 255 255 / 0.12); }
+      .android { position: absolute; left: 20px; top: 330px; width: 156px; height: 156px; border-radius: 50%; overflow: hidden;
+        box-shadow: 0 20px 40px rgb(0 0 0 / 0.55), 0 0 0 3px var(--ink), 0 0 0 5px rgb(255 255 255 / 0.18); }
+      .android img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+      .mini { position: absolute; left: 214px; top: 400px; width: 92px; height: 92px; border-radius: var(--squircle);
+        box-shadow: 0 16px 32px rgb(0 0 0 / 0.5), 0 0 0 3px var(--ink), 0 0 0 5px rgb(255 255 255 / 0.18); }
+      .chip { position: absolute; padding: 6px 16px; border-radius: 999px; font-weight: 600; font-size: 22px;
+        background: rgb(255 255 255 / 0.1); border: 1.5px solid rgb(255 255 255 / 0.2); }
+      .chip.i { left: 300px; top: 52px; }
+      .chip.a { left: 46px; top: 462px; }
+      .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center;
+        justify-content: space-between; padding: 0 72px; background: var(--primary); color: #0f1a0c;
+        font-weight: 700; font-size: 28px; letter-spacing: 0.02em; }
+      .bar span:last-child { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="grid"></div>
+      <div class="copy">
+        <div class="brand"><img src="../../public/Pico-icon.png" alt="" /><span>Pico</span></div>
+        <h1>Create Beautiful<br />App <em>Icons with Ease</em></h1>
+        <p class="lead">Layer-based editing, real-time preview and one-click export for iOS and Android.</p>
+      </div>
+      <div class="stage">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <img class="ios" src="../../public/Pico-icon.png" alt="" />
+        <div class="android"><img src="../../public/Pico-icon.png" alt="" /></div>
+        <img class="mini" src="../../public/Pico-icon.png" alt="" />
+        <span class="chip i">iOS</span>
+        <span class="chip a">Android</span>
+      </div>
+      <div class="bar"><span>pico-teal.vercel.app</span><span>Free · No ads · No subscriptions</span></div>
+    </div>
+  </body>
+</html>

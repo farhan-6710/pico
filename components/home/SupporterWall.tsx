@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Leaf, Sparkles, Star, Coffee } from "lucide-react";
 import { SupportCard } from "./SupportCard";
+import { brand } from "@/constants/brand";
 
 // Supporter types
 interface Supporter {
@@ -190,7 +191,7 @@ const EmptyState = () => {
         </h3>
         <p className="text-sm text-base-content/60">
           Our supporter wall is waiting for its first names. Your support helps
-          Pico grow and flourish.
+          {brand.name} grow and flourish.
         </p>
       </div>
 
@@ -234,13 +235,13 @@ export const SupporterWall = () => {
         <div className="text-center mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-sm text-primary font-medium">
             <Star className="w-4 h-4" />
-            Pico Supporters
+            {brand.name} Supporters
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
             Our Growing Community
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            These amazing people help keep Pico free, ad-free, and growing.
+            These amazing people help keep {brand.name} free, ad-free, and growing.
             Thank you! 💚
           </p>
         </div>
@@ -258,13 +259,13 @@ export const SupporterWall = () => {
                 Want to see your name here?
               </p>
               <a
-                href="https://buymeacoffee.com"
+                href={brand.support.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-linear-to-t from-[#5a9a46] to-[#a8d095] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"
               >
                 <Coffee className="w-5 h-5" />
-                Support Pico
+                Support {brand.name}
               </a>
             </div>
           </div>

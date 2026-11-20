@@ -12,13 +12,16 @@ This repo is a single Next.js app. There is no `server/` package and no database
 
 ## Stack
 
-**Client:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui (radix-nova), Framer Motion, `react-colorful`, Zustand 5 (`immer` + persist → `localStorage` key `pico-editor`), Canvas 2D / JSZip / `file-saver`, `next-themes`. Icons: `lucide-react` in app code; Hugeicons inside shadcn primitives. Package manager: Bun (`bun.lock`).
+**Client:** Next.js 16 (App Router), React 19, TypeScript 5 (strict), Tailwind CSS 4, shadcn/ui (radix-nova, Radix UI), Framer Motion 12, `react-colorful` 5, Zustand 5 (`immer` 11 + persist → `localStorage` key `pico-editor`), Canvas 2D / JSZip 3 / `file-saver`, `next-themes`. Icons: `lucide-react` in app code; Hugeicons inside shadcn primitives. Fonts: Afacad via `next/font/google`. Package manager: Bun (`bun.lock`).
 
 No backend, API routes, or env vars. Persistence is browser `localStorage` only.
+
+Brand copy (name, tagline, descriptions) lives in `brandManifest.json` and is read through `constants/brand.ts`.
 
 ## Layout
 
 ```
+brandManifest.json      Brand copy (single source)
 app/                    Routes: /  /editor  /help  /settings
 components/
   editor/               Editor shell, canvas, toolbar panels
@@ -28,16 +31,17 @@ components/
   ui/                   shadcn primitives
   modals/               Dialog wrappers
   motion-primitives/    Landing motion helpers
-constants/              Sidebar nav items
+constants/              brand.ts (reads the manifest), navItems.ts
 hooks/                  useIsMobile
 lib/
   stores/               useEditorStore
   constants/            Canvas sizes, zoom, shape ratios
   utils/                exportIcon
 providers/              ThemeProvider
-styles/                 globals.css, landingPage.css
+styles/                 globals.css, landingPage.css, scrollbarStyling.css
 types/                  Layer and canvas types
 public/                 Static images
+docs/                   PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY
 ```
 
 Alias: `@/*` → repo root.
@@ -62,9 +66,13 @@ Open `http://localhost:3000`. Editor: `/editor`.
 
 ## Scripts
 
-**Client:** `dev`, `build`, `start`, `lint`.
+**Client:** `dev`, `build`, `start`, `lint`. No test script.
 
 Typecheck (no npm script): `bunx tsc --noEmit`.
+
+## Docs
+
+[CLAUDE.md](CLAUDE.md) (working rules) and [docs/](docs/): PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY.
 
 ## Deploy
 

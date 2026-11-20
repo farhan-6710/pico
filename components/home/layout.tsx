@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { brand } from "@/constants/brand";
 
 export const metadata: Metadata = {
-  title: "Pico - Create Beautiful App Icons with Ease",
-  description:
-    "Professional icon editor for creating stunning iOS and Android app icons. Layer-based editing, real-time preview, and one-click export.",
+  title: brand.seo.title,
+  description: brand.seo.description,
 };
 
 export default function LandingLayout({

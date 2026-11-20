@@ -55,7 +55,7 @@ export const HowItWorksSection = () => {
           {/* Connecting Line (Desktop) */}
           <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-px bg-border border-t border-dashed border-foreground/20 z-0" />
 
-          {steps.map((item, index) => (
+          {steps.map((item) => (
             <div
               key={item.step}
               className="relative z-10 flex flex-col items-center text-center group"

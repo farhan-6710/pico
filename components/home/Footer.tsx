@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { brand } from "@/constants/brand";
 
 export const Footer = () => {
   return (
@@ -8,22 +9,22 @@ export const Footer = () => {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <span className="font-bold text-lg text-foreground tracking-tight">
-            Pico
+            {brand.name}
           </span>
           <p className="text-sm text-muted-foreground mt-1">
-            Professional app icon editor for everyone.
+            {brand.shortDescription}
           </p>
         </div>
 
         <div className="flex gap-8 text-sm text-muted-foreground font-medium">
           {/* Placeholder links if needed, or just copyright */}
-          <span>© {new Date().getFullYear()} Pico</span>
+          <span>© {new Date().getFullYear()} {brand.name}</span>
           <Link
-            href="https://farhan-dev-three.vercel.app/"
+            href={brand.author.url}
             target="_blank"
             className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
           >
-            By Farhan Ahmed
+            By {brand.author.name}
             <ExternalLink className="size-3" />
           </Link>
         </div>

@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { Layer, IconShape } from "@/types";
+import { brand } from "@/constants/brand";
 
 export interface IconSettings {
   shape: IconShape;
@@ -305,7 +306,7 @@ export const useEditorStore = create<EditorState>()(
         }),
     })),
     {
-      name: "pico-editor",
+      name: brand.storage.editorKey,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         projectName: state.projectName,

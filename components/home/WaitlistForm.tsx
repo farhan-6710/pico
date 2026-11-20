@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Mail, ArrowRight, Loader2 } from "lucide-react";
+import { brand } from "@/constants/brand";
 
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwlOvasv1CAVdqN3RYH_We76T-aYDr--2Is-3E4xhNduhdmLDcaDIxbfugZ6qsDa6QqYw/exec";
@@ -44,7 +45,7 @@ export const WaitlistForm = () => {
             You&apos;re on the list!
           </p>
           <p className="text-sm text-muted-foreground">
-            We&apos;ll notify you when Pico launches.
+            We&apos;ll notify you when {brand.name} launches.
           </p>
         </div>
       </div>

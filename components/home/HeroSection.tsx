@@ -7,6 +7,7 @@ import { Zap, Sparkles, Layers, CloudOff } from "lucide-react";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { useRouter } from "next/navigation";
+import { brand, taglineLead } from "@/constants/brand";
 
 const transitionVariants = {
   item: {
@@ -104,7 +105,7 @@ export function HeroSection() {
                   as="h1"
                   className="mx-auto mt-4 max-w-4xl text-balance text-5xl font-bold tracking-tight text-foreground md:text-7xl lg:mt-8 xl:text-7xl font-inter leading-tight"
                 >
-                  Create Beautiful App
+                  {taglineLead}
                 </TextEffect>
                 <TextEffect
                   preset="fade-in-blur"
@@ -112,7 +113,7 @@ export function HeroSection() {
                   as="h1"
                   className="mx-auto max-w-4xl text-balance text-5xl font-bold tracking-tight text-primary font-inter md:text-7xl xl:text-7xl leading-tight"
                 >
-                  Icons with Ease
+                  {brand.taglineAccent}
                 </TextEffect>
               </div>
 
@@ -124,8 +125,7 @@ export function HeroSection() {
                 as="p"
                 className="mx-auto mt-4 max-w-2xl text-balance text-lg text-foreground"
               >
-                Professional icon editor with layer-based editing, real-time
-                preview, and one-click export for iOS and Android.
+                {brand.description}
               </TextEffect>
 
               <AnimatedGroup

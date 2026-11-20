@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Sparkles, Lock, Layers, Palette } from "lucide-react";
+import { brand } from "@/constants/brand";
 
 const sampleIcons = [
   { gradient: "from-pink-500 to-rose-300", image: "/icons/icon(1).png" },
@@ -75,7 +76,7 @@ export const PreviewGallery = () => {
               <div className="flex-1 flex justify-center">
                 <div className="flex items-center gap-2 px-4 py-1.5 bg-card rounded-lg text-xs text-muted-foreground">
                   <Lock className="w-3 h-3" />
-                  Pico.app/editor
+                  {brand.demoUrl}
                 </div>
               </div>
             </div>
@@ -101,8 +102,8 @@ export const PreviewGallery = () => {
               <div className="absolute left-16 sm:left-24 right-0 sm:right-56 top-0 bottom-0 flex items-center justify-center">
                 <div className="w-32 h-32 sm:w-48 sm:h-48 shadow-xl flex items-center justify-center animate-float-slow rounded-[100px]">
                   <Image
-                    src="/Pico-icon.png"
-                    alt="Pico Icon"
+                    src={brand.logo.icon}
+                    alt={`${brand.name} Icon`}
                     width={80}
                     height={80}
                     className="opacity-90 w-full h-full object-contain select-none pointer-events-none"

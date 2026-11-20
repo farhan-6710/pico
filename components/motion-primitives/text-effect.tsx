@@ -2,8 +2,6 @@
 import { motion, TargetAndTransition, Variants } from 'framer-motion';
 import React, { JSX } from 'react';
 
-type PresetType = 'blur' | 'shake' | 'scale' | 'fade' | 'slide';
-
 type TextEffectProps = {
     children: string;
     per?: 'word' | 'char' | 'line';
@@ -55,7 +53,7 @@ export function TextEffect({
     delay = 0,
     speedSegment = 0.05
 }: TextEffectProps) {
-    const Component = motion[as as keyof typeof motion] as any;
+    const Component = motion[as as keyof typeof motion] as React.ElementType;
 
     let selectedVariants = {
         container: defaultContainerVariants,

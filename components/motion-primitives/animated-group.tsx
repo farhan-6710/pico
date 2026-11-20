@@ -43,7 +43,7 @@ export function AnimatedGroup({
     variants,
     as = 'div',
 }: AnimatedGroupProps) {
-    const Component = motion[as as keyof typeof motion] as any;
+    const Component = motion[as as keyof typeof motion] as React.ElementType;
 
     const containerVariants = { ...defaultContainerVariants, ...variants?.container };
     const itemVariants = { ...defaultItemVariants, ...variants?.item };
