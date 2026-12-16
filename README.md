@@ -2,80 +2,60 @@
 
 # Pico
 
-Browser-based app icon editor. Compose layers on a canvas, preview iOS squircle and Android circle shapes, and export PNG or JPG at one or many sizes. Early beta; no signup. The editor is desktop-only.
+Browser-based app icon editor. Compose layers on a canvas, preview iOS squircle and Android circle shapes, and export PNG or JPG at one or many sizes. Early beta, no sign-up; the editor is desktop-only.
 
-This repo is a single Next.js app. There is no `server/` package and no database.
-
-| Package | Role | Dev URL |
-| --- | --- | --- |
-| `.` | Next.js App Router UI | `http://localhost:3000` |
+**Key features:** layered editor (SVG, image, shape, text), live iOS and Android preview, undo and redo, PNG/JPG export with iOS and Android size packs as ZIP, autosave in the browser.
 
 ## Stack
 
-**Client:** Next.js 16 (App Router), React 19, TypeScript 5 (strict), Tailwind CSS 4, shadcn/ui (radix-nova, Radix UI), Framer Motion 12, `react-colorful` 5, Zustand 5 (`immer` 11 + persist → `localStorage` key `pico-editor`), Canvas 2D / JSZip 3 / `file-saver`, `next-themes`. Icons: `lucide-react` in app code; Hugeicons inside shadcn primitives. Fonts: Afacad via `next/font/google`. Package manager: Bun (`bun.lock`).
-
-No backend, API routes, or env vars. Persistence is browser `localStorage` only.
-
-Brand copy (name, tagline, descriptions) lives in `brandManifest.json` and is read through `constants/brand.ts`.
-
-## Layout
-
-```
-brandManifest.json      Brand copy (single source)
-app/                    Routes: /  /editor  /help  /settings
-components/
-  editor/               Editor shell, canvas, toolbar panels
-  home/                 Landing sections
-  navigation/           App sidebar
-  shared/               Form fields, theme toggle
-  ui/                   shadcn primitives
-  modals/               Dialog wrappers
-  motion-primitives/    Landing motion helpers
-constants/              brand.ts (reads the manifest), navItems.ts
-hooks/                  useIsMobile
-lib/
-  stores/               useEditorStore
-  constants/            Canvas sizes, zoom, shape ratios
-  utils/                exportIcon
-providers/              ThemeProvider
-styles/                 globals.css, landingPage.css, scrollbarStyling.css
-types/                  Layer and canvas types
-public/                 Static images
-docs/                   PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY
-```
-
-Alias: `@/*` → repo root.
-
-```
-UI → useEditorStore → localStorage ("pico-editor")
-Export runs in the browser (`lib/utils/export.ts`)
-```
-
-**Routes (client):** `/` landing, `/editor` canvas + toolbar, `/help` placeholder, `/settings` placeholder.
+Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS 4, shadcn/ui, Zustand (with immer and persist), Framer Motion, `next-themes`, Bun. Versions and details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Setup
-
-Requires Bun (or npm). No `.env` file.
 
 ```sh
 bun install
 bun run dev
 ```
 
-Open `http://localhost:3000`. Editor: `/editor`.
+Open http://localhost:3000 (editor at `/editor`).
 
-## Scripts
+## Environment variables
 
-**Client:** `dev`, `build`, `start`, `lint`. No test script.
+None to set. `VERCEL_PROJECT_PRODUCTION_URL` is provided by Vercel and used for canonical URLs; without it the site falls back to `siteUrl` in `brand_manifest.ts`.
 
-Typecheck (no npm script): `bunx tsc --noEmit`.
+## Database
 
-## Docs
+None. The project is saved in the browser's `localStorage`.
 
-[CLAUDE.md](CLAUDE.md) (working rules) and [docs/](docs/): PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY.
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `bun run dev` | Dev server |
+| `bun run build` | Production build |
+| `bun run start` | Serve the build |
+| `bun run lint` | ESLint |
+| `bun run typecheck` | TypeScript check |
+| `bun run share-card` | Regenerate the share card and favicons (needs Chrome, Python 3 with Pillow) |
+
+## Project structure
+
+```
+brand_manifest.ts   Brand values (single source of truth)
+app/                Routes: /  /editor  /help  /settings
+components/         editor/, home/, navigation/, shared/, modals/, ui/ (shadcn)
+constants/          brand.ts (reads the manifest), navItems.ts
+lib/                stores/ (editor store), constants/, utils/ (export)
+hooks/ providers/ types/ styles/
+docs/               PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY
+```
+
+## Links
+
+Brand: [brand_manifest.ts](brand_manifest.ts) · Docs: [docs/](docs/) · Agent guide: [CLAUDE.md](CLAUDE.md)
 
 ## Deploy
 
 | Piece | Platform | URL | Account |
 | --- | --- | --- | --- |
-| Client | Vercel | https://pico-teal.vercel.app/ | main — `itz.me.**********@gmail.com` |
+| App | Vercel | https://pico-teal.vercel.app/ | main — `itz.me.**********@gmail.com` |

@@ -13,6 +13,7 @@
 - [x] Renamed from IconCraft to Pico
 - [x] Brand manifest wired through the app and metadata
 - [x] Docs moved to the shared pattern (`CLAUDE.md`, `docs/`)
+- [x] Brand manifest moved to `brand_manifest.ts`; `typecheck` script and Claude guardrails (`.claude/settings.json`, Stop hook) added
 
 - [x] Favicons from the logo mark (light, dark, apple touch, `.ico`), share card, full metadata, JSON-LD, `robots.ts`, `sitemap.ts`, `bun run share-card`
 

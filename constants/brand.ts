@@ -1,7 +1,7 @@
-import brandManifest from "@/brandManifest.json";
+import { BRAND } from "@/brand_manifest";
 
-// Single source of truth for brand copy: brandManifest.json
-export const brand = brandManifest;
+// Brand values come from brand_manifest.ts at the repo root.
+export const brand = BRAND;
 
 // "Create Beautiful App" (lead) + "Icons with Ease" (accent), used by the hero heading.
 export const taglineLead = brand.tagline

@@ -17,7 +17,7 @@ export const rootMetadata: Metadata = {
   title: { default: brand.seo.title, template: brand.seo.titleTemplate },
   description: brand.seo.description,
   applicationName: brand.name,
-  keywords: brand.seo.keywords,
+  keywords: [...brand.seo.keywords],
   authors: [{ name: brand.author.name, url: brand.author.url }],
   alternates: { canonical: "/" },
   openGraph: {

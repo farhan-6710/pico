@@ -1,6 +1,6 @@
 # Product Requirements — Pico
 
-Browser-based app icon editor. Compose layers on a canvas, preview the iOS squircle and Android circle shapes, and export PNG or JPG at one or many sizes. Early beta, no sign-up, no backend. Brand copy (name, tagline, descriptions) is in [`brandManifest.json`](../brandManifest.json).
+Browser-based app icon editor. Compose layers on a canvas, preview the iOS squircle and Android circle shapes, and export PNG or JPG at one or many sizes. Early beta, no sign-up, no backend. Brand copy (name, tagline, descriptions) is in [`brand_manifest.ts`](../brand_manifest.ts).
 
 ## Users
 

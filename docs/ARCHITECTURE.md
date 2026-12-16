@@ -44,7 +44,7 @@ Font: Afacad through `next/font/google`.
 | `types/` | `layer.types.ts`, `canvas.types.ts` |
 | `styles/` | `globals.css` (theme tokens), `landingPage.css` (`.main_button`, landing keyframes), `scrollbarStyling.css` |
 | `public/` | Logo (`Pico-icon.png`), landing and gallery images |
-| `brandManifest.json` | Brand copy, the single source |
+| `brand_manifest.ts` | Brand copy, the single source |
 
 Alias: `@/*` maps to the repo root.
 
@@ -57,7 +57,7 @@ Alias: `@/*` maps to the repo root.
 - `lib/seo.ts`: `siteUrl` (`VERCEL_PROJECT_PRODUCTION_URL`, else `brand.siteUrl`), `rootMetadata` (title default and template, description, keywords, canonical, Open Graph and Twitter `summary_large_image` with image size, alt and type, `icons`), `rootViewport` (theme colour) and `appJsonLd` (schema.org `WebApplication`). `app/layout.tsx` exports them and renders the JSON-LD. `components/home/layout.tsx` still has its own unused metadata.
 - `app/robots.ts` and `app/sitemap.ts` (`/`, `/editor`, `/help`).
 - Icons are declared in `metadata.icons` (light and dark favicon with `prefers-color-scheme`, plus `apple`). There are no `app/favicon.ico` or `app/icon.*` files, because they would add extra links. `public/favicon.ico` is the fallback.
-- Assets in `public/brand/`: `share-card.jpg` (1200×630), `favicon-light.png`, `favicon-dark.png`, `apple-icon.png`. Paths, copy and `siteUrl` are in `brandManifest.json` (`seo`, `logo.favicon`, `logo.appleTouch`).
+- Assets in `public/brand/`: `share-card.jpg` (1200×630), `favicon-light.png`, `favicon-dark.png`, `apple-icon.png`. Paths, copy and `siteUrl` are in `brand_manifest.ts` (`seo`, `logo.favicon`, `logo.appleTouch`).
 - Regenerate with `bun run share-card` (`scripts/share-card/`: `card.html` + headless Chrome + Pillow for the card, `icons.py` for the icons). Needs Google Chrome, Python 3 with Pillow, and network for Google Fonts (Afacad). Run it after changing the logo, tagline or description.
 
 ## Config
